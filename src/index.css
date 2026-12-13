@@ -164,3 +164,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .top nav { gap: 14px; }
 .top nav a { font-size: 13.5px; }
 @media (max-width: 1320px) { .mark span { display: none; } }
+.hero h1 .role { display: block; font-size: 0.5em; font-weight: 500; color: var(--accent); letter-spacing: -0.01em; margin-top: 10px; }
+.tools { grid-template-columns: repeat(5, 1fr); }
+@media (max-width: 980px) { .tools { grid-template-columns: 1fr 1fr; } }
+.tools .ph-n { display: block; margin-bottom: 2px; }

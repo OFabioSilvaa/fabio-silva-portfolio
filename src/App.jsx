@@ -171,10 +171,11 @@ const GOALS = [
 ];
 
 const TOOLS = [
-  { step: "Coletar", items: ["SQL", "Snowflake", "Python", "APIs públicas", "RSS"] },
-  { step: "Modelar", items: ["PostgreSQL", "modelo relacional", "bronze, silver, gold", "testes de qualidade"] },
-  { step: "Analisar", items: ["Excel", "Pandas", "estatística", "projeção de resultados"] },
-  { step: "Entregar", items: ["Power BI e DAX", "dashboards em HTML", "Gemini", "GitHub Actions"] },
+  { step: "Data Analytics", fase: "fase 1", items: ["Excel", "estatística", "KPIs", "storytelling com dados", "projeção de resultados"] },
+  { step: "Machine learning", fase: "fase 2", items: ["Python", "Pandas", "scikit-learn (em estudo)"] },
+  { step: "Big Data", fase: "fase 3", items: ["SQL", "PostgreSQL", "Snowflake", "modelo relacional", "bronze, silver, gold"] },
+  { step: "Soluções analíticas", fase: "fase 4", items: ["Power BI e DAX", "dashboards em HTML", "atualização automática", "GitHub Actions"] },
+  { step: "IA generativa", fase: "fase 5", items: ["Gemini", "engenharia de prompt", "agentes", "RAG (em estudo)"] },
 ];
 
 const EDUCATION = [
@@ -278,17 +279,18 @@ export default function App() {
           <div className="hero-grid">
             <div>
               <p className="kicker">
-                <span className="dot" aria-hidden="true"></span> aberto a dados de crédito difíceis
+                <span className="dot" aria-hidden="true"></span> Belo Horizonte, Brasil
                 <a className="ico" href={LINKS.github} {...ext} aria-label="GitHub"><Icon name="github" /></a>
                 <a className="ico" href={LINKS.linkedin} {...ext} aria-label="LinkedIn"><Icon name="linkedin" /></a>
               </p>
-              <h1>Fábio Silva é analista de dados no crédito do Banco Mercantil.</h1>
+              <h1>Fábio Silva<span className="role">Data Analyst & IA</span></h1>
               <p className="lede">
-                Escrevo o SQL, automatizo em Python o que alguém fazia à mão toda semana e projeto quanto o mês vai
-                fechar. Agora estou juntando isso com IA, na pós da FIAP e em projetos abertos.
+                Trabalho com dados e inteligência artificial aplicados ao crédito. Minha formação segue a Pós Tech em
+                Data Analytics da FIAP: análise e storytelling, machine learning para negócios, big data, soluções
+                analíticas e dashboards com IA generativa.
               </p>
               <ul className="chips">
-                {["SQL", "PostgreSQL", "Snowflake", "Python", "Power BI", "Gemini"].map((c) => <li key={c}>{c}</li>)}
+                {["Storytelling e KPIs", "Machine Learning", "SQL e Big Data", "Power BI", "IA generativa"].map((c) => <li key={c}>{c}</li>)}
               </ul>
             </div>
             <img className="portrait" src="/assets/profile.jpg" alt="Foto de Fábio Silva" width="400" height="400" />
@@ -449,10 +451,11 @@ export default function App() {
 
         <section className="block shell">
           <SectionHead n="06" title="Ferramentas" id="ferramentas" />
-          <p className="sec-lead">O que aparece no trabalho e nos projetos, na ordem em que o dado passa.</p>
+          <p className="sec-lead">Organizadas pelas cinco fases da pós da FIAP: o que já uso no trabalho e nos projetos, e o que estou estudando.</p>
           <div className="tools">
             {TOOLS.map((t) => (
               <div key={t.step}>
+                <span className="ph-n">{t.fase}</span>
                 <h3>{t.step}</h3>
                 <ul>{t.items.map((i) => <li key={i}>{i}</li>)}</ul>
               </div>
