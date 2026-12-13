@@ -9,7 +9,7 @@ const LINKS = {
 const METRICS = [
   { value: "−87,5%", label: "no tempo do fechamento mensal do RCO", href: "#experiencia" },
   { value: "5", label: "relatórios diários que rodam com um clique", href: "#experiencia" },
-  { value: "1 mi", label: "transações modeladas em PostgreSQL no projeto de risco", href: "#projetos" },
+  { value: "14/14", label: "ataques de SQL bloqueados pelo agente de IA com RAG", href: "#projetos" },
   { value: "1 h", label: "intervalo em que o Radar do Crédito se atualiza sozinho", href: "#ia" },
 ];
 
@@ -61,6 +61,23 @@ const PROJECTS = [
   {
     n: "01",
     type: "IA",
+    name: "Agente de Dados de Crédito",
+    what: "Agente de IA generativa com RAG: a pergunta em português vira SQL no PostgreSQL, com resposta explicada e as fontes citadas. O Gemini escreve a consulta a partir do dicionário de dados, das métricas oficiais e das regras de negócio.",
+    findings: [
+      "Busca acha o documento certo em 20 de 20 perguntas de avaliação (90% já entre os 3 primeiros).",
+      "Três travas de segurança: 14 de 14 ataques de SQL bloqueados e banco só de leitura.",
+      "Autocorreção, modo sem IA e avaliação automática no GitHub Actions a cada mudança.",
+    ],
+    image: "/assets/agente-dados.png",
+    stack: ["Gemini", "RAG", "BM25 e embeddings", "PostgreSQL", "Python", "Streamlit"],
+    links: [
+      { label: "abrir demonstração", href: "https://ofabiosilvaa.github.io/agente-dados-credito/" },
+      { label: "ver código", href: "https://github.com/OFabioSilvaa/agente-dados-credito" },
+    ],
+  },
+  {
+    n: "02",
+    type: "IA",
     name: "Radar do Crédito",
     what: "Painel que se atualiza sozinho: juros do consignado, Selic, IPCA e dólar puxados da API do Banco Central de hora em hora nos dias úteis, com um boletim escrito pelo Gemini e o dólar ao vivo a cada 30 segundos.",
     findings: [
@@ -76,7 +93,7 @@ const PROJECTS = [
     ],
   },
   {
-    n: "02",
+    n: "03",
     type: "dados",
     name: "Risco de crédito em SQL",
     what: "682 empréstimos e 1 milhão de transações de um banco real (dados públicos Berka) num modelo relacional em PostgreSQL. Nove análises em SQL, cada uma explicando por que foi feita assim e qual alternativa foi descartada.",
@@ -93,7 +110,7 @@ const PROJECTS = [
     ],
   },
   {
-    n: "03",
+    n: "04",
     type: "dados",
     name: "Análise de vendas Olist",
     what: "98 mil pedidos de e-commerce, do CSV bruto ao insight: pipeline SQL em bronze, silver e gold, Excel com simulador de projeção de fechamento do mês e dashboard interativo.",
@@ -107,14 +124,6 @@ const PROJECTS = [
       { label: "abrir dashboard", href: "https://ofabiosilvaa.github.io/olist-analise-vendas/dashboard/" },
       { label: "ver código", href: "https://github.com/OFabioSilvaa/olist-analise-vendas" },
     ],
-  },
-  {
-    n: "04",
-    type: "dados",
-    name: "Aurora Bank Enterprise Data Lab",
-    what: "Um banco fictício com dados sintéticos: data marts de contratação, portabilidade, CRM, cobrança e churn, visão Cliente 360 e checagens de qualidade.",
-    stack: ["PostgreSQL", "SQL", "modelagem dimensional"],
-    links: [{ label: "ver código", href: "https://github.com/OFabioSilvaa/aurora-bank-enterprise-data-lab" }],
   },
   {
     n: "05",
@@ -146,48 +155,37 @@ const AI = [
     link: "ver código",
   },
   {
-    title: "Próximo: RAG sobre documentação de dados",
-    text: "Um assistente que responde com base nos documentos da área, citando a fonte. É o projeto do segundo semestre de 2027, junto com a fase de IA generativa da pós.",
-    href: "#metas",
-    link: "ver as metas",
+    title: "RAG com fonte citada",
+    text: "No Agente de Dados de Crédito a IA consulta a documentação antes de escrever o SQL e mostra quais documentos usou. Três travas impedem qualquer escrita no banco, e 20 perguntas de referência medem a qualidade.",
+    href: "https://ofabiosilvaa.github.io/agente-dados-credito/",
+    link: "abrir demonstração",
   },
 ];
 
-const FIAP = [
-  { n: "1", name: "Data Analytics", items: "storytelling, KPIs, modelagem dimensional, estatística", status: "cursando" },
-  { n: "2", name: "Machine learning para negócios", items: "Python, scikit-learn, modelos de previsão", status: "próxima" },
-  { n: "3", name: "Big Data para Analytics", items: "bancos relacionais e NoSQL, SQL, Spark, lakehouse", status: "" },
-  { n: "4", name: "Soluções analíticas", items: "análise de negócio, dashboards avançados, ML em produção", status: "" },
-  { n: "5", name: "Dashboards com IA generativa", items: "prompts, IA generativa no Power BI e Looker, agentes", status: "" },
-];
-
 const GOALS = [
-  { n: "01", when: "T1 2027", text: "Fechar a fase 2 da FIAP e publicar um projeto de previsão com scikit-learn em dados de crédito." },
-  { n: "02", when: "T1 2027", text: "Terminar Storytelling com Dados e Fluência em Dados e IA e aplicar os dois nos comitês da área." },
-  { n: "03", when: "T2 2027", text: "Um dashboard completo em Power BI, com modelo dimensional e medidas DAX documentadas." },
-  { n: "04", when: "T3 2027", text: "Projeto de RAG: assistente que responde sobre documentação de dados citando a fonte." },
-  { n: "05", when: "T4 2027", text: "Concluir a pós e manter o GitHub com um projeto novo por trimestre." },
-  { n: "06", when: "2028", text: "Entrar no mercado como analista de dados, júnior ou pleno, com IA aplicada." },
+  { n: "01", when: "1º semestre", text: "Modelos de previsão com machine learning aplicados a risco e retenção de crédito." },
+  { n: "02", when: "1º semestre", text: "Dashboards em Power BI com modelo dimensional e medidas DAX documentadas." },
+  { n: "03", when: "2º semestre", text: "Levar o agente de dados para os dashboards: perguntas em linguagem natural dentro do Power BI e do Looker." },
+  { n: "04", when: "2º semestre", text: "Conclusão da Pós Tech em Data Analytics na FIAP." },
 ];
 
-const TOOLS = [
-  { step: "Data Analytics", fase: "fase 1", items: ["Excel", "estatística", "KPIs", "storytelling com dados", "projeção de resultados"] },
-  { step: "Machine learning", fase: "fase 2", items: ["Python", "Pandas", "scikit-learn (em estudo)"] },
-  { step: "Big Data", fase: "fase 3", items: ["SQL", "PostgreSQL", "Snowflake", "modelo relacional", "bronze, silver, gold"] },
-  { step: "Soluções analíticas", fase: "fase 4", items: ["Power BI e DAX", "dashboards em HTML", "atualização automática", "GitHub Actions"] },
-  { step: "IA generativa", fase: "fase 5", items: ["Gemini", "engenharia de prompt", "agentes", "RAG (em estudo)"] },
+const SKILLS = [
+  { step: "Análise e negócio", items: ["KPIs e indicadores", "estatística", "projeção de resultados", "storytelling com dados", "Excel"] },
+  { step: "Dados e SQL", items: ["SQL avançado", "Snowflake", "PostgreSQL", "modelagem relacional e dimensional", "qualidade de dados"] },
+  { step: "Python e ML", items: ["Pandas", "automação e RPA", "APIs", "scikit-learn"] },
+  { step: "BI e entrega", items: ["Power BI e DAX", "dashboards web", "GitHub Actions", "documentação"] },
+  { step: "IA generativa", items: ["Gemini", "engenharia de prompt", "texto para SQL", "RAG e agentes"] },
 ];
 
 const EDUCATION = [
-  { what: "Pós Tech em Data Analytics", where: "FIAP", when: "nov/2026 — dez/2027" },
-  { what: "Tecnólogo em Análise e Desenvolvimento de Sistemas", where: "Centro Universitário UNA", when: "concluído em jul/2026" },
-  { what: "Data Analyst Associate", where: "DataCamp", when: "2026" },
-  { what: "CPA-ANBIMA", where: "ANBIMA", when: "" },
+  { what: "Pós-graduação em Data Analytics", where: "FIAP", when: "em andamento · conclusão em dez/2027" },
+  { what: "Graduação em Análise e Desenvolvimento de Sistemas", where: "Centro Universitário UNA", when: "concluída em jul/2026" },
 ];
 
-const READING = [
-  { book: "Storytelling com Dados", page: "p. 91" },
-  { book: "Fluência em Dados e IA", page: "p. 13" },
+const CERTS = [
+  "Data Analyst Associate · DataCamp",
+  "IA Generativa do Zero ao Avançado · Udemy",
+  "SQL para Análise de Dados · Udemy",
 ];
 
 const ext = { target: "_blank", rel: "noopener noreferrer" };
@@ -240,9 +238,9 @@ const NAV = [
   ["experiencia", "Experiência"],
   ["projetos", "Projetos"],
   ["ia", "IA"],
-  ["estudos", "Estudos"],
+  ["competencias", "Competências"],
+  ["formacao", "Formação"],
   ["metas", "Metas 2027"],
-  ["ferramentas", "Ferramentas"],
   ["contato", "Contato"],
 ];
 
@@ -285,12 +283,11 @@ export default function App() {
               </p>
               <h1>Fábio Silva<span className="role">Data Analyst & IA</span></h1>
               <p className="lede">
-                Trabalho com dados e inteligência artificial aplicados ao crédito. Minha formação segue a Pós Tech em
-                Data Analytics da FIAP: análise e storytelling, machine learning para negócios, big data, soluções
-                analíticas e dashboards com IA generativa.
+                Trabalho com dados e IA aplicados ao crédito: SQL, modelagem, automação de rotinas, projeção de
+                resultados e agentes de IA que transformam dados em decisão de negócio.
               </p>
               <ul className="chips">
-                {["Storytelling e KPIs", "Machine Learning", "SQL e Big Data", "Power BI", "IA generativa"].map((c) => <li key={c}>{c}</li>)}
+                {["SQL", "Python", "Snowflake", "PostgreSQL", "Power BI", "Machine Learning", "IA generativa"].map((c) => <li key={c}>{c}</li>)}
               </ul>
             </div>
             <img className="portrait" src="/assets/profile.jpg" alt="Foto de Fábio Silva" width="400" height="400" />
@@ -403,41 +400,39 @@ export default function App() {
         </section>
 
         <section className="block shell">
-          <SectionHead n="04" title="Estudos" id="estudos" />
-          <p className="sec-lead">Comecei em novembro de 2026 a Pós Tech em Data Analytics da FIAP: cinco fases, 360 horas, com previsão de término em dezembro de 2027. Cada fase vira pelo menos um projeto aqui.</p>
-          <ol className="phases">
-            {FIAP.map((f) => (
-              <li key={f.n} className={f.status === "cursando" ? "now" : ""}>
-                <span className="ph-n">fase {f.n}</span>
-                <div>
-                  <b>{f.name}</b>
-                  <p>{f.items}</p>
-                </div>
-                {f.status && <span className="ph-status">{f.status}</span>}
-              </li>
+          <SectionHead n="04" title="Competências" id="competencias" />
+          <p className="sec-lead">Do dado bruto à decisão: o que uso no trabalho e nos projetos.</p>
+          <div className="tools">
+            {SKILLS.map((t) => (
+              <div key={t.step}>
+                <h3>{t.step}</h3>
+                <ul>{t.items.map((i) => <li key={i}>{i}</li>)}</ul>
+              </div>
             ))}
-          </ol>
+          </div>
+        </section>
+
+        <section className="block shell">
+          <SectionHead n="05" title="Formação" id="formacao" />
           <div className="edu">
+            <ul className="degrees">
+              {EDUCATION.map((e) => (
+                <li key={e.what}>
+                  <b>{e.what}</b>
+                  <span>{e.where} · {e.when}</span>
+                </li>
+              ))}
+            </ul>
             <div>
-              <h3>Formação e certificações</h3>
-              <ul>
-                {EDUCATION.map((e) => (
-                  <li key={e.what}><b>{e.what}</b> · {e.where}{e.when && ` · ${e.when}`}</li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h3>Lendo agora</h3>
-              <ul>{READING.map((r) => <li key={r.book}>{r.book} <span className="muted">· {r.page}</span></li>)}</ul>
-              <h3 className="mt">Fora da pós</h3>
-              <ul><li>SQL com professor particular</li><li>Trilhas da Alura e do DataCamp</li></ul>
+              <h3>Certificações</h3>
+              <ul>{CERTS.map((c) => <li key={c}>{c}</li>)}</ul>
             </div>
           </div>
         </section>
 
         <section className="block shell">
-          <SectionHead n="05" title="Metas 2027" id="metas" />
-          <p className="sec-lead">2027 é o ano de preparar; 2028, o de entrar no mercado. As metas ficam públicas para eu ser cobrado.</p>
+          <SectionHead n="06" title="Metas 2027" id="metas" />
+          <p className="sec-lead">Onde quero aprofundar no próximo ano.</p>
           <ol className="goals">
             {GOALS.map((g) => (
               <li key={g.n}>
@@ -447,20 +442,6 @@ export default function App() {
               </li>
             ))}
           </ol>
-        </section>
-
-        <section className="block shell">
-          <SectionHead n="06" title="Ferramentas" id="ferramentas" />
-          <p className="sec-lead">Organizadas pelas cinco fases da pós da FIAP: o que já uso no trabalho e nos projetos, e o que estou estudando.</p>
-          <div className="tools">
-            {TOOLS.map((t) => (
-              <div key={t.step}>
-                <span className="ph-n">{t.fase}</span>
-                <h3>{t.step}</h3>
-                <ul>{t.items.map((i) => <li key={i}>{i}</li>)}</ul>
-              </div>
-            ))}
-          </div>
         </section>
 
         <section className="block shell contact">
